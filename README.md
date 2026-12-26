@@ -17,7 +17,7 @@ The raw data needed work before it could be analysed:
 | File | What it does |
 |---|---|
 | `data_cleaning.sql` | Backs up the raw table, cleans it and creates new columns |
-| `eda.sql` | Data quality checks, univariate and bivariate analysis, feature engineering |
+| `EDA.sql` | Data quality checks, univariate and bivariate analysis, feature engineering |
 
 ## Data cleaning
 
@@ -46,16 +46,13 @@ The raw table is first copied to `laptop_backup`. Then `Unnamed: 0` is renamed t
 
 ## Key findings
 
-- About 95% of the laptops have an Intel CPU.
-- About 85% run Windows.
+- Duplicate rows are identified and removed.
+- Found suspicious value of 35.6inch screen size, 11kg laptop weight and 1 missing value in Primary Storage.
+- Mostly laptop lies between 25k and 50k.
+- About 95% of the laptops have an Intel CPU, about 85% run Windows.
+- Price increases with higher RAM and Laptop with SSDs are more expensive.
 - The average screen size is about 15.1 inches and the average weight about 2 kg.
-- The data has duplicate rows, one missing primary storage value and doubtful entries such as a 35.6-inch screen and an 11 kg laptop. In total, 16 rows were flagged as suspicious.
 
-## Limitations
-
-- Duplicate rows are identified but not removed.
-- Suspicious values are flagged but not corrected.
-- Percentages describe the laptops in this dataset, not sales or market share.
 
 ## SQL used
 
