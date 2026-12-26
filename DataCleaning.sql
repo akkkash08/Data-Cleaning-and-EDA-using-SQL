@@ -5,7 +5,7 @@ create table laptop_backup like laptop;
 insert into laptop_backup
 select * from laptop;
 
--- Checkinhg how much memory it uses
+-- Checking how much memory it uses
 select data_length/1024 as Memory_Usage from information_schema.tables
 where table_schema = 'campusx' and table_name = 'laptop';
 
@@ -17,6 +17,7 @@ delete from laptop
 where `index` in (select `index` from laptop
                   where Company is null and TypeName is null and Inches is null and ScreenResolution is null and 
 				  Cpu is null and Ram is null and Memory is null and Gpu is null and OpSys is null and Weight is null and Price is null);
+
                   
 desc laptop;
 
@@ -54,7 +55,7 @@ set OS  = case
           when OS like '%mac%' then 'MacOS'
           when OS like '%window%' then 'Windows'
 		  when OS like '%linux%' then 'Linux'
-          when OS like 'No OS' then 'NA'
+          when OS like 'No OS' then 'No OS'
           else 'Other'
           end;
 
